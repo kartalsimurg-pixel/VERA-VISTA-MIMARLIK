@@ -105,3 +105,29 @@
 .faq-list details p{max-width:760px;margin:0;padding:0 40px 25px 4px;font-size:13px;line-height:1.9;color:var(--muted)}
 .faq-list summary:focus-visible{outline:2px solid #a88b5b;outline-offset:4px}
 @media(max-width:700px){.faq-heading{grid-template-columns:1fr;gap:16px;margin-bottom:30px}.faq-heading h2{font-size:43px}.faq-list summary{font-size:17px;padding:21px 2px}.faq-list details p{font-size:12px;padding:0 28px 22px 2px}}
+
+
+/* Project-focused contact experience */
+.contact-choice{max-width:760px;margin:46px 0 0}
+.contact-choice-label,.contact-prep>span{display:block;color:var(--gold);font:700 9px "Manrope",sans-serif;letter-spacing:2px;margin-bottom:15px}
+.contact-choice-grid{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid rgba(255,255,255,.2)}
+.contact-choice-grid a{display:grid;grid-template-columns:34px 1fr 20px;align-items:center;gap:12px;padding:19px 12px 19px 0;border-bottom:1px solid rgba(255,255,255,.2);transition:background .2s,padding .2s}
+.contact-choice-grid a:nth-child(odd){margin-right:24px}
+.contact-choice-grid a:nth-child(even){padding-left:20px;border-left:1px solid rgba(255,255,255,.2)}
+.contact-choice-grid a:hover{background:rgba(255,255,255,.045);padding-left:8px}
+.contact-choice-grid a:nth-child(even):hover{padding-left:28px}
+.contact-choice-grid a span{font:italic 14px "Playfair Display",serif;color:var(--gold)}
+.contact-choice-grid a b{font:500 14px "Playfair Display",serif;color:#fff}
+.contact-choice-grid a i{font:normal 17px "DM Sans",sans-serif;color:var(--gold);text-align:right}
+.contact-prep{max-width:620px;margin:34px 0 30px;padding-left:17px;border-left:1px solid var(--gold)}
+.contact-prep>span{font-size:8px;margin-bottom:8px}
+.contact-prep p{margin:0;color:rgba(255,255,255,.66);font-size:12px;line-height:1.9}
+.contact-choice+.contact-button{margin-top:0}
+@media(max-width:700px){
+ .contact-choice{margin-top:35px}
+ .contact-choice-grid{grid-template-columns:1fr}
+ .contact-choice-grid a,.contact-choice-grid a:nth-child(odd),.contact-choice-grid a:nth-child(even){margin:0;padding:16px 4px;border-left:0}
+ .contact-choice-grid a:nth-child(even):hover{padding-left:10px}
+ .contact-choice-grid a b{font-size:13px}
+ .contact-prep{margin:28px 0}
+}
