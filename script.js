@@ -50,3 +50,9 @@ if(galleryImages.length){
   if(event.key==='ArrowRight')showImage(activeIndex+1);
  });
 }
+
+/* Compact sticky header after the opening section */
+const siteHeader=document.querySelector('.site-header');
+const syncHeader=()=>siteHeader?.classList.toggle('is-scrolled',window.scrollY>36);
+syncHeader();
+window.addEventListener('scroll',syncHeader,{passive:true});
