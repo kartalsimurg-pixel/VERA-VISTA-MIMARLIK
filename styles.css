@@ -9,3 +9,23 @@
 .intro h2,.intro.section-wrap h2{color:#fff;text-shadow:0 3px 16px rgba(0,0,0,.95)}
 .intro h2 em,.intro.section-wrap h2 em{color:#ffd36e;text-shadow:0 3px 14px rgba(0,0,0,.95)}
 .intro p{color:#fff;font-size:16px;font-weight:500;line-height:2;text-shadow:0 2px 12px rgba(0,0,0,.95)}
+
+/* İlk başlık satırını fotoğraf üzerinde daha okunaklı yap */
+.intro h2,
+.intro.section-wrap h2{
+  display:table;
+  max-width:100%;
+  padding:14px 20px;
+  background:rgba(0,0,0,.62);
+  border-left:4px solid #ffd36e;
+  border-radius:3px;
+  color:#fff !important;
+  font-weight:700;
+  text-shadow:0 2px 5px #000,0 0 14px #000;
+  -webkit-text-stroke:.25px rgba(0,0,0,.8);
+}
+.intro h2 em,
+.intro.section-wrap h2 em{
+  color:#ffda83 !important;
+  font-weight:700;
+}
