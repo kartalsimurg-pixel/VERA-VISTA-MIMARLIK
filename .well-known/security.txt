@@ -1,0 +1,4 @@
+Contact: mailto:sertact06@gmail.com
+Preferred-Languages: tr, en
+Canonical: https://veravista.tr/.well-known/security.txt
+Policy: https://veravista.tr/
