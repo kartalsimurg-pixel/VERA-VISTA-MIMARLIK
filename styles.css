@@ -131,3 +131,13 @@
  .contact-choice-grid a b{font-size:13px}
  .contact-prep{margin:28px 0}
 }
+
+
+/* Editorial studio principles */
+.manifesto-principles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin-top:58px}
+.manifesto-principles article{display:grid;grid-template-columns:34px 1fr;gap:15px;padding:27px 25px 29px 0;min-width:0}
+.manifesto-principles article+article{padding-left:25px;border-left:1px solid var(--line)}
+.manifesto-principles article>span{font:italic 15px "Playfair Display",serif;color:#a88b5b;padding-top:3px}
+.manifesto-principles h3{font:500 20px "Playfair Display",serif;color:var(--forest);margin:0 0 9px}
+.manifesto-principles p{font-size:11px;line-height:1.9;color:var(--muted);margin:0;max-width:290px}
+@media(max-width:700px){.manifesto-principles{grid-template-columns:1fr;margin-top:35px}.manifesto-principles article,.manifesto-principles article+article{padding:22px 0;border-left:0}.manifesto-principles article+article{border-top:1px solid var(--line)}.manifesto-principles h3{font-size:19px}.manifesto-principles p{font-size:11px}}
