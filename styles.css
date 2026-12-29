@@ -204,3 +204,17 @@ footer p,footer>a:last-child{color:#d0d8d1}
   footer{gap:12px}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important}}
+
+
+/* Üst menü: önceki beğenilen koyu yeşil ton */
+.header{background:#183b32;box-shadow:0 6px 22px rgba(8,25,19,.14)}
+.brand{color:#fff}
+.nav a,.nav .nav-cta{color:#fff}
+.nav a:hover{color:#e3bd78}
+.nav .nav-cta{color:#e3bd78;border-color:#e3bd78;background:transparent}
+.menu-toggle{color:#fff}
+@media(max-width:650px){
+  .nav{background:#183b32;border-top:1px solid rgba(227,189,120,.35)}
+  .nav a{color:#fff}
+  .nav .nav-cta{color:#e3bd78}
+}
