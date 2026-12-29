@@ -61,3 +61,13 @@
 .materials-copy .materials-signature{margin-top:30px;font:500 22px/1.6 "Playfair Display",serif;color:#e3bd78}
 .materials-signature strong{font:600 12px/1.6 "DM Sans",sans-serif;letter-spacing:1.4px;text-transform:uppercase;color:#fff}
 @media(max-width:760px){.materials-section{padding:65px 0}.materials-layout{grid-template-columns:1fr;gap:30px}.materials-heading{position:static}.materials-lead{font-size:16px}.materials-copy{padding-left:20px}.materials-copy p{font-size:14px}}
+
+
+/* Projeler bölümündeki tanıtım videosu */
+.project-video{margin-top:64px;padding-top:42px;border-top:1px solid #d8d0c1}
+.project-video-heading{text-align:center;margin-bottom:24px}
+.project-video-heading .section-kicker{color:#a17b43}
+.project-video-heading h3{font:600 clamp(28px,3.5vw,42px)/1.2 "Playfair Display",serif;color:#183b32;margin:12px 0 0}
+.project-video-heading h3 em{color:#a17b43}
+.project-video-player{display:block;width:100%;max-height:680px;aspect-ratio:16/9;object-fit:contain;background:#101713;border-radius:4px;box-shadow:0 16px 42px rgba(24,59,50,.16)}
+@media(max-width:650px){.project-video{margin-top:42px;padding-top:30px}.project-video-player{aspect-ratio:9/16;max-height:75vh}}
