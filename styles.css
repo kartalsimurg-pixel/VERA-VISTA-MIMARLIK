@@ -71,3 +71,16 @@
 .project-video-heading h3 em{color:#a17b43}
 .project-video-player{display:block;width:100%;max-height:680px;aspect-ratio:16/9;object-fit:contain;background:#101713;border-radius:4px;box-shadow:0 16px 42px rgba(24,59,50,.16)}
 @media(max-width:650px){.project-video{margin-top:42px;padding-top:30px}.project-video-player{aspect-ratio:9/16;max-height:75vh}}
+
+/* Üst menü arka planı: malzeme bölümündeki koyu yeşil */
+.header{background:#183b32}
+.brand{color:#fff}
+.nav a,.nav .nav-cta{color:#fff}
+.nav a:hover,.nav .text-link:hover{color:#e3bd78}
+.nav .nav-cta{border-color:#e3bd78;color:#e3bd78}
+.menu-toggle{color:#fff}
+@media(max-width:650px){
+  .nav{background:#183b32;border-top:1px solid rgba(227,189,120,.35)}
+  .nav a{color:#fff}
+  .nav .nav-cta{color:#e3bd78}
+}
