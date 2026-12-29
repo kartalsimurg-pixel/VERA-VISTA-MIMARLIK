@@ -272,3 +272,41 @@
  .video-feature{margin-top:55px}
 }
 @media(prefers-reduced-motion:reduce){.shot:before{transition:none}}
+
+/* Final polish — product selection, footer navigation and responsive balance */
+.spc-showcase{position:relative;overflow:hidden}
+.spc-showcase:before{content:"";position:absolute;right:-230px;top:220px;width:480px;height:480px;border:1px solid rgba(168,139,91,.12);border-radius:50%;pointer-events:none}
+.spc-showcase>*{position:relative;z-index:1}
+.spc-categories{gap:16px}
+.spc-category{box-shadow:0 8px 28px rgba(20,46,39,.035)}
+.spc-category-art{height:205px}
+.spc-category-copy{padding:29px 27px 27px}
+.spc-category-copy p{font-size:12px;line-height:2}
+.spc-features{margin:48px 0 0}
+.spc-features article{min-height:205px}
+.spc-bottomline{margin-top:30px}
+.faq-section{position:relative}
+.faq-section:after{content:"";position:absolute;right:-210px;top:80px;width:390px;height:390px;border:1px solid rgba(168,139,91,.12);border-radius:50%;pointer-events:none}
+.faq-heading,.faq-list{position:relative;z-index:1}
+.faq-list{max-width:1080px}
+.faq-list summary{transition:padding .25s,color .25s}
+.faq-list summary:hover{padding-left:10px;color:#8c7147}
+.faq-list details[open]{background:rgba(255,255,255,.22)}
+footer{gap:28px}
+.footer-nav{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:19px}
+.footer-nav a{font-size:9px;letter-spacing:.7px;color:rgba(255,255,255,.65);transition:color .2s}
+.footer-nav a:hover{color:var(--gold)}
+footer>span{line-height:1.8}
+@media(max-width:1000px){footer{padding-inline:5vw}.footer-nav{gap:13px}}
+@media(max-width:700px){
+ .spc-showcase:before{width:270px;height:270px;right:-180px;top:260px}
+ .spc-category-art{height:175px}
+ .spc-category-copy{padding:23px 21px 24px}
+ .spc-features{margin-top:32px}
+ .spc-features article{min-height:0}
+ .faq-section:after{width:230px;height:230px;right:-170px;top:150px}
+ footer{display:flex;flex-direction:column;gap:17px;padding:28px 7vw}
+ .footer-nav{gap:13px 18px}
+ footer>span{order:4;width:100%;font-size:8px}
+ footer>a:last-child{order:3}
+}
