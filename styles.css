@@ -350,3 +350,15 @@ footer>span{line-height:1.8}
 .project-inquiry :focus-visible{outline:2px solid var(--gold);outline-offset:3px}
 @media(max-width:700px){.project-inquiry{padding:20px 16px;margin-top:30px}.inquiry-fields{grid-template-columns:1fr;gap:14px}.inquiry-wide{grid-column:auto}.inquiry-submit{font-size:10px;padding:16px}}
 @media(prefers-reduced-motion:reduce){.inquiry-submit{transition:none}}
+
+
+/* Fine performance and focus refinements */
+.hero-image{backface-visibility:hidden}
+video{max-width:100%}
+@media(hover:hover){
+ .shot img{will-change:transform}
+}
+@media(max-width:700px){
+ .contact-details{align-items:flex-start;flex-direction:column}
+ .floating-whatsapp{box-shadow:0 8px 28px rgba(0,0,0,.28)}
+}
