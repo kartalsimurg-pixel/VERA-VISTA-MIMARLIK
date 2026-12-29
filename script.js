@@ -63,6 +63,12 @@ if(galleryImages.length){
   if(event.key==='Escape')closeLightbox();
   if(event.key==='ArrowLeft')showImage(activeIndex-1);
   if(event.key==='ArrowRight')showImage(activeIndex+1);
+  if(event.key==='Tab'){
+   const controls=[...lightbox.querySelectorAll('button')].filter(el=>!el.disabled);
+   const first=controls[0],last=controls[controls.length-1];
+   if(event.shiftKey&&document.activeElement===first){event.preventDefault();last.focus();}
+   else if(!event.shiftKey&&document.activeElement===last){event.preventDefault();first.focus();}
+  }
  });
 }
 
