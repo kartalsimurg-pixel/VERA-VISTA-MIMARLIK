@@ -218,3 +218,41 @@ footer p,footer>a:last-child{color:#d0d8d1}
   .nav a{color:#fff}
   .nav .nav-cta{color:#e3bd78}
 }
+
+
+/* Son dokunuşlar: tutarlı boşluklar, okunabilirlik ve mobil kullanım */
+:root{scroll-padding-top:90px}
+.header{min-height:82px}
+.brand-mark{object-fit:contain}
+.nav a{position:relative}
+.nav a:not(.nav-cta)::after{
+  content:"";position:absolute;left:0;right:100%;bottom:-7px;height:1px;
+  background:var(--gold);transition:right .22s ease
+}
+.nav a:not(.nav-cta):hover::after{right:0}
+.hero-content{z-index:1}
+.hero-brand-title{max-width:34vw}
+.hero-copy{max-width:500px}
+.intro .section-kicker{align-self:start}
+.project-placeholder{background:#e8e5dc}
+.project-photo{background:#e8e5dc}
+.service-card{display:flex;flex-direction:column;align-items:flex-start}
+.service-card p{flex:1}
+.approach-copy li{line-height:1.6}
+.contact .button{margin-top:4px}
+footer{min-height:120px}
+.footer-brand .brand-mark{width:140px;height:76px}
+footer p{letter-spacing:.25px}
+@media(max-width:900px){
+  .hero-brand-title{max-width:42vw}
+  .materials-layout{gap:6%}
+}
+@media(max-width:650px){
+  :root{scroll-padding-top:74px}
+  .hero-brand-title{max-width:54vw}
+  .hero-content{z-index:1}
+  .project-gallery{align-items:stretch}
+  .project-photo{object-position:center}
+  .footer-brand .brand-mark{width:126px;height:68px}
+  footer{padding-top:22px;padding-bottom:24px}
+}
