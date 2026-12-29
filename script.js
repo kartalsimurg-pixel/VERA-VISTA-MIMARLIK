@@ -77,3 +77,24 @@ const siteHeader=document.querySelector('.site-header');
 const syncHeader=()=>siteHeader?.classList.toggle('is-scrolled',window.scrollY>36);
 syncHeader();
 window.addEventListener('scroll',syncHeader,{passive:true});
+
+
+/* Prepare a structured project brief in WhatsApp without storing form data */
+const inquiryForm=document.getElementById('project-inquiry');
+inquiryForm?.addEventListener('submit',event=>{
+ event.preventDefault();
+ if(!inquiryForm.reportValidity())return;
+ const data=new FormData(inquiryForm);
+ const lines=[
+  'Merhaba, VERA VİSTA MİMARLIK ile proje görüşmesi yapmak istiyorum.',
+  '',
+  'Ad soyad: '+String(data.get('name')||'').trim(),
+  'Hizmet konusu: '+String(data.get('service')||'').trim()
+ ];
+ const location=String(data.get('location')||'').trim();
+ const details=String(data.get('details')||'').trim();
+ if(location)lines.push('Proje konumu: '+location);
+ if(details)lines.push('Proje detayları: '+details);
+ const url='https://wa.me/905417665873?text='+encodeURIComponent(lines.join('\n'));
+ window.open(url,'_blank','noopener,noreferrer');
+});
