@@ -29,3 +29,14 @@
   color:#ffda83 !important;
   font-weight:700;
 }
+
+/* Projeler galerisi */
+.projects-section{background:#f4f0e7;padding:36px 0 90px}
+.projects-section .section-wrap{padding-top:70px;padding-bottom:70px}
+.projects-section .section-heading{margin-bottom:34px}
+.projects-section .section-heading h2{margin-top:14px}
+.project-gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.project-placeholder{min-height:300px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:linear-gradient(145deg,#e6e1d5,#d4d0c4);border:1px dashed #a9a18f;color:#68736b;text-align:center;padding:24px}
+.project-placeholder span{font:500 34px "Playfair Display",serif;color:#b08d53}
+.project-placeholder strong{font-size:12px;letter-spacing:.5px;font-weight:600}
+@media(max-width:650px){.project-gallery{grid-template-columns:1fr}.project-placeholder{min-height:240px}.projects-section .section-wrap{padding-top:55px;padding-bottom:55px}}
