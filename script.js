@@ -1,4 +1,19 @@
-const toggle=document.querySelector('.menu-toggle');const nav=document.querySelector('.main-nav');toggle?.addEventListener('click',()=>{const open=nav.classList.toggle('open');toggle.setAttribute('aria-expanded',String(open));});nav?.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{nav.classList.remove('open');toggle?.setAttribute('aria-expanded','false')}));const year=document.getElementById('year');if(year)year.textContent=new Date().getFullYear();const revealTargets=document.querySelectorAll('.manifesto-grid,.projects-head,.shot,.video-feature,.services-title,.service-list article,.materials-photo,.materials-content,.method-head,.method-grid article,.contact-inner');revealTargets.forEach(el=>el.classList.add('reveal'));if('IntersectionObserver'in window){const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('visible');observer.unobserve(entry.target)}}),{threshold:.12});revealTargets.forEach(el=>observer.observe(el));}else revealTargets.forEach(el=>el.classList.add('visible'));
+const toggle=document.querySelector('.menu-toggle');
+const nav=document.querySelector('.main-nav');
+const setMenu=(open)=>{
+ if(!toggle||!nav)return;
+ nav.classList.toggle('open',open);
+ toggle.setAttribute('aria-expanded',String(open));
+ toggle.setAttribute('aria-label',open?'Menüyü kapat':'Menüyü aç');
+};
+toggle?.addEventListener('click',()=>setMenu(toggle.getAttribute('aria-expanded')!=='true'));
+nav?.querySelectorAll('a').forEach(link=>link.addEventListener('click',()=>setMenu(false)));
+document.addEventListener('keydown',event=>{if(event.key==='Escape')setMenu(false)});
+document.addEventListener('click',event=>{
+ if(!nav?.classList.contains('open'))return;
+ if(!nav.contains(event.target)&&!toggle?.contains(event.target))setMenu(false);
+});
+const year=document.getElementById('year');if(year)year.textContent=new Date().getFullYear();const revealTargets=document.querySelectorAll('.manifesto-grid,.projects-head,.shot,.video-feature,.services-title,.service-list article,.materials-photo,.materials-content,.method-head,.method-grid article,.contact-inner');revealTargets.forEach(el=>el.classList.add('reveal'));if('IntersectionObserver'in window){const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('visible');observer.unobserve(entry.target)}}),{threshold:.12});revealTargets.forEach(el=>observer.observe(el));}else revealTargets.forEach(el=>el.classList.add('visible'));
 /* Accessible project image lightbox */
 const galleryImages=[...document.querySelectorAll('.mosaic .shot img')];
 if(galleryImages.length){
