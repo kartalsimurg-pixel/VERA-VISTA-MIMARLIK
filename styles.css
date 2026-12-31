@@ -399,3 +399,32 @@ video{max-width:100%}
 @media(max-width:900px){.spc-product-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:700px){.spc-catalog{margin-top:48px;padding-top:34px}.spc-catalog-heading{display:block}.spc-catalog-heading>p{margin-top:14px}.spc-filter{gap:6px}.spc-filter button{padding:10px 12px;font-size:8px}.spc-product-grid{grid-template-columns:1fr 1fr;gap:9px}.spc-product-visual{height:145px}.spc-product-info{padding:14px 12px}.spc-product-info h4{font-size:17px;line-height:1.25}.spc-product-info a{font-size:8px}.spc-catalog-note{font-size:9px}}
 @media(max-width:420px){.spc-product-grid{grid-template-columns:1fr}.spc-product-visual{height:190px}}
+
+
+/* Product-code catalogue: clear placeholders until verified product photos arrive */
+.spc-catalog-tools{max-width:520px;margin:0 0 18px}
+.spc-search-label{display:block;margin-bottom:8px;font:700 8px "Manrope",sans-serif;letter-spacing:1.5px;color:var(--forest)}
+.spc-catalog-tools input{width:100%;padding:14px 15px;border:1px solid rgba(16,47,82,.24);background:#fff;color:var(--forest);font:400 12px "DM Sans",sans-serif;outline-offset:3px}
+.spc-catalog-tools input::placeholder{color:#8b8d8e}
+.spc-results-count{margin:0 0 14px;color:var(--muted);font:600 9px "Manrope",sans-serif;letter-spacing:.4px}
+.spc-product-visual{height:190px;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#d9e0e6,#b8c6d2)!important}
+.spc-product-visual:after{content:"";position:absolute;inset:0;background:linear-gradient(135deg,rgba(255,255,255,.2),rgba(16,47,82,.12));opacity:1;mix-blend-mode:normal}
+.spc-product-number{position:absolute;right:15px;top:13px;z-index:2;color:rgba(16,47,82,.5);font:500 20px "Playfair Display",serif}
+.spc-photo-pending{position:relative;z-index:2;text-align:center;color:#16385d;font:700 10px "Manrope",sans-serif;letter-spacing:2px;line-height:1.8}
+.spc-photo-pending small{font-size:7px;letter-spacing:2.2px;color:#526b80}
+.spc-product-info>span{display:block}
+.spc-product-info h4{margin-bottom:12px}
+.spc-product-code,.spc-product-spec{margin:0 0 8px;color:#53616e;font:400 10px/1.65 "DM Sans",sans-serif;overflow-wrap:anywhere}
+.spc-product-code strong{display:block;margin-top:3px;color:var(--forest);font:700 11px/1.5 "Manrope",sans-serif;letter-spacing:.15px}
+.spc-product-spec{min-height:34px;margin-bottom:15px}
+.spc-product-info a{margin-top:10px}
+.spc-catalog-note{max-width:850px}
+@media(max-width:700px){
+ .spc-catalog-tools{max-width:none}
+ .spc-catalog-tools input{padding:13px}
+ .spc-product-visual{height:145px}
+ .spc-product-number{right:10px;top:9px;font-size:16px}
+ .spc-photo-pending{font-size:8px;letter-spacing:1.3px}
+ .spc-product-code,.spc-product-spec{font-size:9px}
+ .spc-product-code strong{font-size:9px}
+}
