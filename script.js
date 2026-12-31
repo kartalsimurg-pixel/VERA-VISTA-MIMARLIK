@@ -98,3 +98,17 @@ inquiryForm?.addEventListener('submit',event=>{
  const url='https://wa.me/905417665873?text='+encodeURIComponent(lines.join('\n'));
  window.open(url,'_blank','noopener,noreferrer');
 });
+
+
+/* SPC catalogue category filter */
+const spcFilterButtons=[...document.querySelectorAll('.spc-filter button')];
+const spcProducts=[...document.querySelectorAll('.spc-product')];
+spcFilterButtons.forEach(button=>button.addEventListener('click',()=>{
+ const filter=button.dataset.filter;
+ spcFilterButtons.forEach(item=>{
+  const active=item===button;
+  item.classList.toggle('is-active',active);
+  item.setAttribute('aria-pressed',String(active));
+ });
+ spcProducts.forEach(product=>{product.hidden=filter!=='all'&&product.dataset.type!==filter;});
+}));
