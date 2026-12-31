@@ -480,3 +480,25 @@ video{max-width:100%}
 .manifesto-principles h3{font-size:21px;margin-bottom:11px}
 .manifesto-principles p{font-size:11px;line-height:1.95;color:#737a80}
 @media(max-width:700px){.manifesto-grid{grid-template-columns:1fr;gap:18px;padding:48px 0 42px}.manifesto-heading{padding:8px 0 10px}.manifesto-eyebrow{margin-bottom:18px}.manifesto h2{font-size:clamp(43px,12vw,62px)}.manifesto-mark{margin-top:24px}.manifesto-text{padding:22px 0 8px 18px}.manifesto-text .lead{font-size:22px}.manifesto-text>p:not(.lead){font-size:12px}.manifesto-principles{margin-top:22px}.manifesto-principles article,.manifesto-principles article+article{padding:22px 0;border-left:0}.manifesto-principles article+article{border-top:1px solid rgba(16,47,82,.13)}.manifesto-principles h3{font-size:19px}.manifesto:before{width:230px;height:230px;right:-115px;top:130px}}
+
+
+/* VERA VISTA — methodology section refinement */
+.method{position:relative;overflow:hidden;background:linear-gradient(135deg,#f5f3ed 0%,#eeece5 100%)}
+.method:after{content:"06";position:absolute;right:5vw;top:105px;font:italic 220px/.9 "Playfair Display",serif;color:rgba(16,47,82,.035);pointer-events:none}
+.method-head{position:relative;z-index:1;align-items:end;padding:34px 0 58px}
+.method-kicker{display:block;margin:0 0 20px;color:#9a7a48;font-size:9px;font-weight:700;letter-spacing:2.5px}
+.method-head>p{max-width:340px;margin:0 0 8px;padding-left:22px;border-left:1px solid var(--gold);font-size:13px;line-height:2.05}
+.method-grid{position:relative;z-index:1;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px;border:0}
+.method-grid article{min-height:260px;padding:25px 21px 27px;background:rgba(255,255,255,.58);border:1px solid rgba(16,47,82,.1);transition:transform .3s ease,border-color .3s ease,background .3s ease}
+.method-grid article:hover{transform:translateY(-5px);border-color:rgba(168,139,91,.65);background:#fff}
+.method-grid article:before{display:none}
+.method-grid article>span{font:italic 32px/1 "Playfair Display",serif;color:#a88b5b;margin-bottom:28px}
+.method-step{font-size:8px;font-weight:700;letter-spacing:1.7px;color:#8b8a80;margin-bottom:12px}
+.method-grid h3{font-size:23px;margin-bottom:13px}
+.method-grid p{font-size:11px;line-height:1.95}
+.method-foot{position:relative;z-index:1;display:flex;align-items:center;gap:17px;margin-top:28px;padding-top:20px;border-top:1px solid rgba(16,47,82,.14);font-size:8px;font-weight:700;letter-spacing:1.4px;color:#77776f}
+.method-foot i{width:3px;height:3px;border-radius:50%;background:var(--gold)}
+.method-foot a{margin-left:auto;color:var(--forest);font-size:10px;letter-spacing:.3px;border-bottom:1px solid var(--gold);padding-bottom:7px}
+.method-foot a b{color:#a88b5b;margin-left:14px}
+@media(max-width:900px){.method-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.method-grid article{min-height:230px}}
+@media(max-width:600px){.method-head{display:block;padding:30px 0 38px}.method-head>p{margin-top:25px;max-width:100%}.method-grid{grid-template-columns:1fr;gap:10px}.method-grid article{min-height:0;padding:22px}.method-grid article>span{margin-bottom:18px}.method-foot{flex-wrap:wrap;gap:10px}.method-foot a{width:100%;margin:8px 0 0}.method:after{font-size:150px;top:155px}}
