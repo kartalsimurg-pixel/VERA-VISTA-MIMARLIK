@@ -100,15 +100,32 @@ inquiryForm?.addEventListener('submit',event=>{
 });
 
 
-/* SPC catalogue category filter */
+/* SPC catalogue search and category filters */
 const spcFilterButtons=[...document.querySelectorAll('.spc-filter button')];
 const spcProducts=[...document.querySelectorAll('.spc-product')];
+const spcSearch=document.getElementById('spc-product-search');
+const spcCount=document.querySelector('.spc-results-count');
+let activeSpcFilter='all';
+const updateSpcCatalog=()=>{
+ const query=(spcSearch?.value||'').trim().toLocaleLowerCase('tr-TR');
+ let visible=0;
+ spcProducts.forEach(product=>{
+  const categoryMatch=activeSpcFilter==='all'||product.dataset.type===activeSpcFilter;
+  const textMatch=!query||product.textContent.toLocaleLowerCase('tr-TR').includes(query);
+  const show=categoryMatch&&textMatch;
+  product.hidden=!show;
+  if(show)visible++;
+ });
+ if(spcCount)spcCount.textContent=visible+' ürün listeleniyor.';
+};
 spcFilterButtons.forEach(button=>button.addEventListener('click',()=>{
- const filter=button.dataset.filter;
+ activeSpcFilter=button.dataset.filter;
  spcFilterButtons.forEach(item=>{
   const active=item===button;
   item.classList.toggle('is-active',active);
   item.setAttribute('aria-pressed',String(active));
  });
- spcProducts.forEach(product=>{product.hidden=filter!=='all'&&product.dataset.type!==filter;});
+ updateSpcCatalog();
 }));
+spcSearch?.addEventListener('input',updateSpcCatalog);
+updateSpcCatalog();
