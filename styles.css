@@ -362,3 +362,40 @@ video{max-width:100%}
  .contact-details{align-items:flex-start;flex-direction:column}
  .floating-whatsapp{box-shadow:0 8px 28px rgba(0,0,0,.28)}
 }
+
+/* SPC catalogue — filterable editorial product cards */
+.spc-catalog{margin:68px 0 12px;padding:44px 0 0;border-top:1px solid var(--line)}
+.spc-catalog-heading{display:flex;justify-content:space-between;align-items:end;gap:30px;margin-bottom:25px}
+.spc-catalog-heading h3{font:500 clamp(29px,3.5vw,43px)/1.15 "Playfair Display",serif;margin:12px 0 0;color:var(--forest)}
+.spc-catalog-heading>p{max-width:340px;margin:0;color:var(--muted);font-size:12px;line-height:1.9}
+.spc-filter{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:22px}
+.spc-filter button{border:1px solid rgba(16,47,82,.22);background:transparent;color:var(--forest);padding:11px 16px;font:600 9px "Manrope",sans-serif;letter-spacing:.4px;cursor:pointer;transition:background .2s,color .2s,border-color .2s}
+.spc-filter button:hover,.spc-filter button.is-active{background:var(--forest);border-color:var(--forest);color:#fff}
+.spc-product-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}
+.spc-product{min-width:0;background:#ebe7de;border:1px solid rgba(16,47,82,.09);transition:transform .3s,box-shadow .3s}
+.spc-product:hover{transform:translateY(-4px);box-shadow:0 14px 32px rgba(16,47,82,.1)}
+.spc-product[hidden]{display:none}
+.spc-product-visual{height:205px;position:relative;overflow:hidden;background-color:#d7d0c4}
+.spc-product-visual:after{content:"";position:absolute;inset:0;opacity:.58;mix-blend-mode:multiply}
+.spc-product-visual>span{position:absolute;z-index:2;left:14px;top:14px;padding:7px 9px;background:rgba(16,47,82,.82);color:#fff;font:700 8px "Manrope",sans-serif;letter-spacing:1.4px}
+.wood-light{background:repeating-linear-gradient(90deg,#d8c7a9 0 2px,#e7dbc5 2px 53px,#bda988 53px 55px),linear-gradient(#e3d6c0,#bba889)}
+.wood-light:after{background:repeating-linear-gradient(3deg,transparent 0 38px,rgba(104,77,49,.22) 39px,transparent 41px),linear-gradient(90deg,transparent,#fff5,transparent)}
+.wood-natural{background:repeating-linear-gradient(90deg,#a98962 0 2px,#c4a47a 2px 57px,#8d6d4d 57px 59px)}
+.wood-natural:after{background:repeating-linear-gradient(7deg,transparent 0 48px,rgba(65,42,23,.25) 49px,transparent 52px)}
+.wood-dark{background:repeating-linear-gradient(90deg,#634b37 0 2px,#806348 2px 57px,#4e392b 57px 59px)}
+.wood-dark:after{background:repeating-linear-gradient(4deg,transparent 0 42px,rgba(20,12,7,.28) 43px,transparent 46px)}
+.marble-light{background:linear-gradient(125deg,#f1eee7,#c9c3b8 45%,#f8f5ef 48%,#ded9d0 72%,#f5f1e9)}
+.marble-light:after{background:repeating-linear-gradient(145deg,transparent 0 55px,rgba(105,105,101,.28) 56px,transparent 59px,transparent 90px)}
+.marble-grey{background:linear-gradient(125deg,#aaa9a5,#e2dfd9 35%,#8c8d8b 52%,#d0cec9 75%,#a6a6a1)}
+.marble-grey:after{background:repeating-linear-gradient(155deg,transparent 0 42px,rgba(54,57,58,.32) 43px,transparent 47px,transparent 88px)}
+.stone-beige{background:linear-gradient(135deg,#c9bba4,#e4d9c8 45%,#a99c89 70%,#d9cdbb)}
+.stone-beige:after{background:radial-gradient(ellipse at 30% 20%,#fff6 0 1px,transparent 3px),radial-gradient(ellipse at 70% 60%,#594b3c33 0 1px,transparent 3px);background-size:17px 19px,23px 21px}
+.spc-product-info{padding:19px 19px 18px}
+.spc-product-info>span{font:700 8px "Manrope",sans-serif;letter-spacing:1.6px;color:#987d51}
+.spc-product-info h4{font:500 21px "Playfair Display",serif;color:var(--forest);margin:9px 0 18px}
+.spc-product-info a{display:flex;justify-content:space-between;align-items:center;gap:10px;border-top:1px solid var(--line);padding-top:13px;font:700 9px "Manrope",sans-serif;color:var(--forest)}
+.spc-product-info a b{font-size:16px;color:#a88b5b}
+.spc-catalog-note{margin:17px 0 0;color:#777d75;font-size:10px;line-height:1.8}
+@media(max-width:900px){.spc-product-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:700px){.spc-catalog{margin-top:48px;padding-top:34px}.spc-catalog-heading{display:block}.spc-catalog-heading>p{margin-top:14px}.spc-filter{gap:6px}.spc-filter button{padding:10px 12px;font-size:8px}.spc-product-grid{grid-template-columns:1fr 1fr;gap:9px}.spc-product-visual{height:145px}.spc-product-info{padding:14px 12px}.spc-product-info h4{font-size:17px;line-height:1.25}.spc-product-info a{font-size:8px}.spc-catalog-note{font-size:9px}}
+@media(max-width:420px){.spc-product-grid{grid-template-columns:1fr}.spc-product-visual{height:190px}}
