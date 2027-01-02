@@ -269,12 +269,41 @@ updateSpcCatalog();
   points.slice(1).forEach(p=>ctx.lineTo(p.x,p.y));
   ctx.closePath();
   ctx.clip();
-  const left=Math.min(...points.map(p=>p.x));
-  const right=Math.max(...points.map(p=>p.x));
-  const top=Math.min(...points.map(p=>p.y));
-  const bottom=Math.max(...points.map(p=>p.y));
-  ctx.globalAlpha=.86;
-  ctx.drawImage(textureImage,left,top,right-left,bottom-top);
+  // Warp one complete product image onto the selected four-corner wall.
+  // A fine mesh creates a continuous perspective surface (not four separate panels).
+  const imageW=textureImage.naturalWidth,imageH=textureImage.naturalHeight;
+  const [tl,tr,br,bl]=points;
+  const mesh=24;
+  const at=(u,v)=>({
+   x:(1-u)*(1-v)*tl.x+u*(1-v)*tr.x+u*v*br.x+(1-u)*v*bl.x,
+   y:(1-u)*(1-v)*tl.y+u*(1-v)*tr.y+u*v*br.y+(1-u)*v*bl.y
+  });
+  const paintTriangle=(a,b,c,A,B,C)=>{
+   const det=a.x*(b.y-c.y)+b.x*(c.y-a.y)+c.x*(a.y-b.y);
+   if(Math.abs(det)<.0001)return;
+   const m11=(A.x*(b.y-c.y)+B.x*(c.y-a.y)+C.x*(a.y-b.y))/det;
+   const m12=(A.y*(b.y-c.y)+B.y*(c.y-a.y)+C.y*(a.y-b.y))/det;
+   const m21=(A.x*(c.x-b.x)+B.x*(a.x-c.x)+C.x*(b.x-a.x))/det;
+   const m22=(A.y*(c.x-b.x)+B.y*(a.x-c.x)+C.y*(b.x-a.x))/det;
+   const dx=(A.x*(b.x*c.y-c.x*b.y)+B.x*(c.x*a.y-a.x*c.y)+C.x*(a.x*b.y-b.x*a.y))/det;
+   const dy=(A.y*(b.x*c.y-c.x*b.y)+B.y*(c.x*a.y-a.x*c.y)+C.y*(a.x*b.y-b.x*a.y))/det;
+   ctx.save();
+   ctx.beginPath();ctx.moveTo(A.x,A.y);ctx.lineTo(B.x,B.y);ctx.lineTo(C.x,C.y);ctx.closePath();ctx.clip();
+   ctx.setTransform(m11,m12,m21,m22,dx,dy);
+   ctx.drawImage(textureImage,0,0);
+   ctx.restore();
+  };
+  ctx.save();ctx.globalAlpha=.88;
+  for(let y=0;y<mesh;y++){
+   for(let x=0;x<mesh;x++){
+    const u0=x/mesh,u1=(x+1)/mesh,v0=y/mesh,v1=(y+1)/mesh;
+    const a={x:u0*imageW,y:v0*imageH},b={x:u1*imageW,y:v0*imageH};
+    const c={x:u1*imageW,y:v1*imageH},d={x:u0*imageW,y:v1*imageH};
+    const A=at(u0,v0),B=at(u1,v0),C=at(u1,v1),D=at(u0,v1);
+    paintTriangle(a,b,c,A,B,C);paintTriangle(a,c,d,A,C,D);
+   }
+  }
+  ctx.restore();
   ctx.restore();
   hint.textContent='Tek parça panel önizlemesi hazır. Başka bir panel denemek için pencereyi kapatıp farklı ürün kartını seçebilirsin.';
   previewBtn.disabled=true;
