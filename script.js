@@ -105,6 +105,15 @@ const spcFilterButtons=[...document.querySelectorAll('.spc-filter button')];
 const spcProducts=[...document.querySelectorAll('.spc-product')];
 const spcSearch=document.getElementById('spc-product-search');
 const spcCount=document.querySelector('.spc-results-count');
+const spcGrid=document.querySelector('.spc-product-grid');
+let spcEmptyState=null;
+if(spcGrid){
+ spcEmptyState=document.createElement('p');
+ spcEmptyState.className='spc-no-results';
+ spcEmptyState.hidden=true;
+ spcEmptyState.textContent='Aradığınız kriterlere uygun ürün bulunamadı. Ürün kodunu veya arama kelimesini kontrol edin.';
+ spcGrid.insertAdjacentElement('afterend',spcEmptyState);
+}
 let activeSpcFilter='all';
 const updateSpcCatalog=()=>{
  const query=(spcSearch?.value||'').trim().toLocaleLowerCase('tr-TR');
@@ -117,6 +126,7 @@ const updateSpcCatalog=()=>{
   if(show)visible++;
  });
  if(spcCount)spcCount.textContent=visible+' ürün listeleniyor.';
+ if(spcEmptyState)spcEmptyState.hidden=visible!==0;
 };
 spcFilterButtons.forEach(button=>button.addEventListener('click',()=>{
  activeSpcFilter=button.dataset.filter;
