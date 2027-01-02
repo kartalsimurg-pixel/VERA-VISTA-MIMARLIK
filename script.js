@@ -148,7 +148,8 @@ updateSpcCatalog();
  const getName=card=>card.querySelector('.spc-product-info h4')?.textContent.trim()||getCode(card);
  const openFor=card=>{
   const image=card.querySelector('.spc-product-photo');
-  selectedCode=getCode(card);
+  if(!image||!image.getAttribute('src'))return;
+   selectedCode=getCode(card);
   textureImage=new Image();
   textureImage.crossOrigin='anonymous';
   textureImage.onload=()=>{if(modal.classList.contains('is-open'))hint.textContent='Ürün görseli hazır. Duvarının dört köşesini seçebilirsin.';};
@@ -171,7 +172,8 @@ updateSpcCatalog();
  };
  panelCards.forEach(card=>{
   const info=card.querySelector('.spc-product-info');
-  if(!info||info.querySelector('.spc-tryon-button'))return;
+  const productImage=card.querySelector('.spc-product-photo');
+   if(!info||!productImage||!productImage.getAttribute('src')||info.querySelector('.spc-tryon-button'))return;
   const button=document.createElement('button');
   button.type='button';button.className='spc-tryon-button';
   button.textContent='📷 Fotoğraf çek · Mekânında dene';
