@@ -622,3 +622,10 @@ video{max-width:100%}
   color:#fff!important;
 }
 .spc-showcase .spc-catalog-tools input::placeholder{color:rgba(255,255,255,.62)!important}
+
+
+/* Katalog sayfasında logoyu başlık alanının tam ortasında göster */
+.catalog-page .site-header{justify-content:center;padding-left:20px;padding-right:20px}
+.catalog-page .logo{justify-content:center}
+.catalog-page .logo img{width:210px;height:82px}
+@media(max-width:700px){.catalog-page .site-header{justify-content:center}.catalog-page .logo img{width:180px;height:68px}}
