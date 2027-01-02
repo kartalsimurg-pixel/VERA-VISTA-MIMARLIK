@@ -545,3 +545,27 @@ video{max-width:100%}
  .method-visual{height:230px;margin-bottom:20px}
  .method-visual figcaption{left:18px;bottom:17px}
 }
+
+
+/* Wall panel room preview */
+.tryon-modal{display:none;position:fixed;inset:0;z-index:9999;background:rgba(7,20,35,.78);padding:22px;overflow:auto;align-items:center;justify-content:center}
+.tryon-modal.is-open{display:flex}
+.tryon-dialog{position:relative;width:min(920px,100%);margin:auto;background:#f7f8fa;color:#102f52;padding:clamp(20px,4vw,38px);border-radius:8px;box-shadow:0 25px 90px rgba(0,0,0,.3)}
+.tryon-close{position:absolute;right:16px;top:10px;border:0;background:transparent;color:#102f52;font-size:34px;cursor:pointer}
+.tryon-heading h2{font:500 clamp(27px,4vw,40px) "Playfair Display",serif;margin:9px 45px 8px 0}
+.tryon-heading p,.tryon-disclaimer{font-size:13px;line-height:1.6;color:#52677b}
+.tryon-actions{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:20px 0 12px}
+.tryon-upload,.tryon-footer button{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:12px 17px;border:1px solid #102f52;background:#102f52;color:white;font:700 11px "Manrope",sans-serif;letter-spacing:.5px;cursor:pointer}
+.tryon-upload input{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
+#tryon-product-name{font-size:12px;font-weight:700;color:#102f52}
+.tryon-stage{position:relative;background:#dfe5eb;min-height:210px;display:flex;align-items:center;justify-content:center;overflow:hidden}
+#tryon-canvas{display:none;width:100%;height:auto;max-height:62vh;object-fit:contain;touch-action:manipulation;cursor:crosshair}
+#tryon-empty{padding:55px 20px;text-align:center;color:#52677b;font-size:13px}
+.tryon-hint{font-size:12px;color:#294b6c;margin:12px 0}
+.tryon-footer{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.tryon-footer button:first-child{background:transparent;color:#102f52}
+.tryon-footer button:disabled{opacity:.45;cursor:not-allowed}
+.tryon-disclaimer{font-size:10px;margin-bottom:0}
+.spc-tryon-button{display:inline-flex!important;align-items:center;justify-content:center;gap:8px;margin-top:13px;padding:11px 14px;background:#102f52!important;color:#fff!important;border:1px solid #102f52;font:700 9px "Manrope",sans-serif;letter-spacing:.7px;text-decoration:none!important}
+.spc-tryon-button:hover{background:#244e78!important}
+@media(max-width:600px){.tryon-modal{padding:8px}.tryon-dialog{padding:22px 15px}.tryon-footer button{flex:1}.tryon-stage{min-height:170px}}
