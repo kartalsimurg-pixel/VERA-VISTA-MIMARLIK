@@ -257,20 +257,23 @@ updateSpcCatalog();
  previewBtn.addEventListener('click',()=>{
   if(!roomImage||points.length!==4||!textureImage?.complete||!textureImage.naturalWidth)return;
   drawRoom();
-  ctx.save();ctx.beginPath();ctx.moveTo(points[0].x,points[0].y);points.slice(1).forEach(p=>ctx.lineTo(p.x,p.y));ctx.closePath();ctx.clip();
-  const left=Math.min(...points.map(p=>p.x)),right=Math.max(...points.map(p=>p.x));
-  const top=Math.min(...points.map(p=>p.y)),bottom=Math.max(...points.map(p=>p.y));
-  const tileW=Math.max(80,(right-left)*.42),tileH=tileW*textureImage.naturalHeight/textureImage.naturalWidth;
-  const pattern=ctx.createPattern(textureImage,'repeat');
-  if(pattern&&pattern.setTransform&&typeof DOMMatrix!=='undefined'){
-   pattern.setTransform(new DOMMatrix().scale(tileW/textureImage.naturalWidth,tileH/textureImage.naturalHeight));
-   ctx.globalAlpha=.82;ctx.fillStyle=pattern;ctx.fillRect(left,top,right-left,bottom-top);
-  }else{
-   ctx.globalAlpha=.82;
-   for(let x=left;x<right;x+=tileW)for(let y=top;y<bottom;y+=tileH)ctx.drawImage(textureImage,x,y,tileW,tileH);
-  }
+  // Apply one complete panel image to the selected wall area.
+  // The four-point clipping keeps the image inside the user's wall outline;
+  // no repeating pattern or multiple tile copies are generated.
+  ctx.save();
+  ctx.beginPath();
+  ctx.moveTo(points[0].x,points[0].y);
+  points.slice(1).forEach(p=>ctx.lineTo(p.x,p.y));
+  ctx.closePath();
+  ctx.clip();
+  const left=Math.min(...points.map(p=>p.x));
+  const right=Math.max(...points.map(p=>p.x));
+  const top=Math.min(...points.map(p=>p.y));
+  const bottom=Math.max(...points.map(p=>p.y));
+  ctx.globalAlpha=.86;
+  ctx.drawImage(textureImage,left,top,right-left,bottom-top);
   ctx.restore();
-  hint.textContent='Önizleme hazır. Başka bir panel denemek için pencereyi kapatıp farklı ürün kartını seçebilirsin.';
+  hint.textContent='Tek parça panel önizlemesi hazır. Başka bir panel denemek için pencereyi kapatıp farklı ürün kartını seçebilirsin.';
   previewBtn.disabled=true;
  });
  document.getElementById('tryon-reset').addEventListener('click',()=>{
