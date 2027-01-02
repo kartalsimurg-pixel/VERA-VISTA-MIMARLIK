@@ -13,7 +13,7 @@
 </style>
 </head>
 <body>
-<section id="loginScreen" class="login-wrap"><form class="login" id="loginForm"><div class="brand">VERA VİSTA<small>MİMARLIK · YÖNETİM</small></div><h1>Yönetim paneli</h1><p class="muted">Devam etmek için hesabınıza giriş yapın.</p><label for="username">Kullanıcı adı</label><input id="username" autocomplete="username" required value="admin"><label for="password">Şifre</label><input id="password" type="password" autocomplete="current-password" required><button class="primary" type="submit">Giriş yap</button><div id="loginMessage" class="message" role="alert"></div><p class="hint">Şifre güvenli kimlik doğrulama servisi üzerinden kontrol edilir.</p></form></section>
+<section id="loginScreen" class="login-wrap"><form class="login" id="loginForm"><div class="brand">VERA VİSTA<small>MİMARLIK · YÖNETİM</small></div><h1>Yönetim paneli</h1><p class="muted">Devam etmek için hesabınıza giriş yapın.</p><label for="username">Kullanıcı adı</label><input id="username" autocomplete="username" required value="admin"><label for="password">Şifre</label><input id="password" type="password" autocomplete="current-password" required><button class="primary" type="button" onclick="window.veraLoginNow(event)">Giriş yap</button><div id="loginMessage" class="message" role="alert"></div><p class="hint">Şifre güvenli kimlik doğrulama servisi üzerinden kontrol edilir.</p></form></section>
 <section id="appScreen" class="app hidden" hidden style="display:none!important"><header class="top"><div><b>VERA VİSTA</b><small>YÖNETİM PANELİ</small></div><button id="logoutBtn" class="logout">Çıkış yap</button></header><div class="layout"><aside><div class="group">İŞLETME</div><button class="nav active" data-page="overview">Genel Bakış</button><button class="nav" data-page="products">Ürün / Stok</button><button class="nav" data-page="parties">Cari Hesaplar</button><button class="nav" data-page="sales">Satışlar</button><button class="nav" data-page="payments">Tahsilat / Ödeme</button><button class="nav" data-page="movements">Stok Hareketleri</button></aside><main><div class="page-head"><h1 id="pageTitle">Genel Bakış</h1><span class="pill" id="userLabel">admin</span></div><div id="content"><div class="empty">Veriler yükleniyor…</div></div></main></div></section>
 <script>
 window.addEventListener('error',function(e){
@@ -27,27 +27,26 @@ window.addEventListener('unhandledrejection',function(e){
 </script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
-(() => {
+window.veraLoginNow=async function(e){
+ if(e)e.preventDefault();
  const form=document.getElementById('loginForm');
- if(!form)return;
- form.addEventListener('submit',async e=>{
-  e.preventDefault();
-  const btn=form.querySelector('button[type="submit"]');
-  const box=document.getElementById('loginMessage');
-  btn.disabled=true;btn.textContent='Kontrol ediliyor…';box.textContent='';
-  try{
-   if(!window.supabase?.createClient)throw new Error('Giriş kütüphanesi yüklenemedi. Sayfayı yenileyin.');
-   const client=window.supabase.createClient('https://vkxcbqyfrypeplbdnbvy.supabase.co','sb_publishable_1FOObGxRWEydUmlUEyilog_tAJ2TZTB');
-   if(document.getElementById('username').value.trim().toLowerCase()!=='admin')throw new Error('Kullanıcı adı hatalı. Kullanıcı adı: admin');
-   const {data,error}=await client.auth.signInWithPassword({email:'kartalsimurg@gmail.com',password:document.getElementById('password').value});
-   if(error)throw error;
-   if(data.user?.email?.toLowerCase()!=='kartalsimurg@gmail.com'){await client.auth.signOut();throw new Error('Bu hesap yönetici olarak yetkilendirilmemiş.');}
-   if(typeof window.veraCompleteLogin!=='function')throw new Error('Giriş başarılı ancak yönetim paneli yüklenemedi. Sayfayı yenileyin.');
-   window.veraCompleteLogin();
-  }catch(err){console.error('Yönetici giriş hatası:',err);box.textContent='Giriş yapılamadı: '+(err?.message||'Bilinmeyen hata');}
-  finally{btn.disabled=false;btn.textContent='Giriş yap';}
- });
-})();
+ const btn=form?.querySelector('button.primary');
+ const box=document.getElementById('loginMessage');
+ if(!form||!btn||!box)return;
+ btn.disabled=true;btn.textContent='Kontrol ediliyor…';box.textContent='';
+ try{
+  if(!window.supabase?.createClient)throw new Error('Giriş kütüphanesi yüklenemedi. Sayfayı yenileyin.');
+  const client=window.supabase.createClient('https://vkxcbqyfrypeplbdnbvy.supabase.co','sb_publishable_1FOObGxRWEydUmlUEyilog_tAJ2TZTB');
+  if(document.getElementById('username').value.trim().toLowerCase()!=='admin')throw new Error('Kullanıcı adı hatalı. Kullanıcı adı: admin');
+  const {data,error}=await client.auth.signInWithPassword({email:'kartalsimurg@gmail.com',password:document.getElementById('password').value});
+  if(error)throw error;
+  if(data.user?.email?.toLowerCase()!=='kartalsimurg@gmail.com'){await client.auth.signOut();throw new Error('Bu hesap yönetici olarak yetkilendirilmemiş.');}
+  if(typeof window.veraCompleteLogin!=='function')throw new Error('Giriş başarılı ancak yönetim paneli yüklenemedi. Sayfayı yenileyin.');
+  window.veraCompleteLogin();
+ }catch(err){console.error('Yönetici giriş hatası:',err);box.textContent='Giriş yapılamadı: '+(err?.message||'Bilinmeyen hata');}
+ finally{btn.disabled=false;btn.textContent='Giriş yap';}
+};
+document.getElementById('loginForm')?.addEventListener('submit',window.veraLoginNow);
 </script>
 <script>
 (() => {
