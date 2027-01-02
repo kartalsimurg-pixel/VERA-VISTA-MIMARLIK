@@ -176,21 +176,60 @@ updateSpcCatalog();
  modal.querySelector('.tryon-close').addEventListener('click',close);
  modal.addEventListener('click',e=>{if(e.target===modal)close();});
  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&modal.classList.contains('is-open'))close();});
- fileInput.addEventListener('change',()=>{
+ const showLoadedRoom=(source)=>{
+  roomImage=source;points=[];
+  const width=source.width||source.naturalWidth;
+  const height=source.height||source.naturalHeight;
+  if(!width||!height)throw new Error('Fotoğraf boyutları okunamadı.');
+  const scale=Math.min(1,1400/width,1000/height);
+  canvas.width=Math.max(1,Math.round(width*scale));
+  canvas.height=Math.max(1,Math.round(height*scale));
+  canvas.style.display='block';empty.style.display='none';
+  drawRoom();hint.textContent='Fotoğraf yüklendi. Şimdi duvarın dört köşesine sırayla dokun.';
+  previewBtn.disabled=true;
+ };
+ const loadRoomPhoto=async(file)=>{
+  // Modern Android browsers can decode the selected file directly without
+  // relying on its filename or a possibly missing MIME type.
+  if(typeof createImageBitmap==='function'){
+   try{showLoadedRoom(await createImageBitmap(file));return;}catch(error){}
+  }
+  const objectUrl=URL.createObjectURL(file);
+  try{
+   await new Promise((resolve,reject)=>{
+    const img=new Image();
+    img.onload=()=>{try{showLoadedRoom(img);resolve();}catch(error){reject(error);}};
+    img.onerror=reject;
+    img.src=objectUrl;
+   });
+  }catch(firstError){
+   // Some gallery providers expose temporary content; retry through FileReader.
+   const dataUrl=await new Promise((resolve,reject)=>{
+    const reader=new FileReader();
+    reader.onload=()=>resolve(reader.result);
+    reader.onerror=()=>reject(new Error('Fotoğraf dosyası okunamadı.'));
+    reader.readAsDataURL(file);
+   });
+   await new Promise((resolve,reject)=>{
+    const img=new Image();
+    img.onload=()=>{try{showLoadedRoom(img);resolve();}catch(error){reject(error);}};
+    img.onerror=()=>reject(new Error('Bu fotoğraf biçimi tarayıcıda açılamıyor. JPG veya PNG deneyin.'));
+    img.src=dataUrl;
+   });
+  }finally{URL.revokeObjectURL(objectUrl);}
+ };
+ fileInput.addEventListener('change',async()=>{
   const file=fileInput.files?.[0];if(!file)return;
-  if(!file.type.startsWith('image/')){hint.textContent='Lütfen bir fotoğraf seç.';return;}
-  const url=URL.createObjectURL(file);
-  const img=new Image();
-  img.onload=()=>{
-   roomImage=img;points=[];
-   const scale=Math.min(1,1400/img.width,1000/img.height);
-   canvas.width=Math.round(img.width*scale);canvas.height=Math.round(img.height*scale);
-   canvas.style.display='block';empty.style.display='none';
-   drawRoom();hint.textContent='Şimdi duvarın dört köşesine sırayla dokun.';
-   previewBtn.disabled=true;URL.revokeObjectURL(url);
-  };
-  img.onerror=()=>{hint.textContent='Fotoğraf açılamadı. Başka bir fotoğraf deneyin.';URL.revokeObjectURL(url);};
-  img.src=url;
+  if(file.type&&!file.type.startsWith('image/')){
+   hint.textContent='Seçtiğiniz dosya bir fotoğraf değil. JPG veya PNG seçin.';fileInput.value='';return;
+  }
+  hint.textContent='Fotoğraf yükleniyor…';previewBtn.disabled=true;
+  try{await loadRoomPhoto(file);}
+  catch(error){
+   roomImage=null;points=[];canvas.style.display='none';empty.style.display='block';
+   hint.textContent='Fotoğraf açılamadı. Lütfen JPG veya PNG biçiminde başka bir fotoğraf deneyin.';
+  }
+  fileInput.value='';
  });
  function drawRoom(){
   if(!roomImage)return;
