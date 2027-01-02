@@ -569,3 +569,56 @@ video{max-width:100%}
 .spc-tryon-button{display:inline-flex!important;align-items:center;justify-content:center;gap:8px;margin-top:13px;padding:11px 14px;background:#102f52!important;color:#fff!important;border:1px solid #102f52;font:700 9px "Manrope",sans-serif;letter-spacing:.7px;text-decoration:none!important}
 .spc-tryon-button:hover{background:#244e78!important}
 @media(max-width:600px){.tryon-modal{padding:8px}.tryon-dialog{padding:22px 15px}.tryon-footer button{flex:1}.tryon-stage{min-height:170px}}
+
+
+/* VERA VISTA catalogue — unified blue background */
+.spc-showcase{
+  background:#102f52!important;
+  color:#fff!important;
+  border-top-color:rgba(255,255,255,.14)!important;
+}
+.spc-showcase .spc-topline,
+.spc-showcase .spc-catalog-heading h3,
+.spc-showcase .spc-catalog-heading>p,
+.spc-showcase .spc-results-count,
+.spc-showcase .spc-catalog-note{
+  color:rgba(255,255,255,.78)!important;
+}
+.spc-showcase .spc-topline{border-bottom-color:rgba(255,255,255,.18)!important}
+.spc-showcase .spc-catalog{border-top-color:rgba(255,255,255,.22)!important}
+.spc-showcase .spc-kicker,
+.spc-showcase .spc-product-info>span{color:#dfc18d!important}
+.spc-showcase .spc-product{
+  background:#1d456f!important;
+  border-color:rgba(255,255,255,.16)!important;
+}
+.spc-showcase .spc-product-info h4,
+.spc-showcase .spc-product-code strong,
+.spc-showcase .spc-product-info a{
+  color:#fff!important;
+}
+.spc-showcase .spc-product-code,
+.spc-showcase .spc-product-spec{
+  color:rgba(255,255,255,.76)!important;
+}
+.spc-showcase .spc-product-info a{
+  border-top-color:rgba(255,255,255,.2)!important;
+}
+.spc-showcase .spc-product-info a b{color:#dfc18d!important}
+.spc-showcase .spc-filter button{
+  color:#fff!important;
+  border-color:rgba(255,255,255,.42)!important;
+  background:rgba(255,255,255,.04)!important;
+}
+.spc-showcase .spc-filter button:hover,
+.spc-showcase .spc-filter button.is-active{
+  background:#c8aa76!important;
+  border-color:#c8aa76!important;
+  color:#102f52!important;
+}
+.spc-showcase .spc-catalog-tools input{
+  background:#1d456f!important;
+  border-color:rgba(255,255,255,.3)!important;
+  color:#fff!important;
+}
+.spc-showcase .spc-catalog-tools input::placeholder{color:rgba(255,255,255,.62)!important}
