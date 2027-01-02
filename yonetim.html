@@ -15,6 +15,16 @@
 <body>
 <section id="loginScreen" class="login-wrap"><form class="login" id="loginForm"><div class="brand">VERA VİSTA<small>MİMARLIK · YÖNETİM</small></div><h1>Yönetim paneli</h1><p class="muted">Devam etmek için hesabınıza giriş yapın.</p><label for="username">Kullanıcı adı</label><input id="username" autocomplete="username" required value="admin"><label for="password">Şifre</label><input id="password" type="password" autocomplete="current-password" required><button class="primary" type="submit">Giriş yap</button><div id="loginMessage" class="message" role="alert"></div><p class="hint">Şifre güvenli kimlik doğrulama servisi üzerinden kontrol edilir.</p></form></section>
 <section id="appScreen" class="app hidden" hidden style="display:none!important"><header class="top"><div><b>VERA VİSTA</b><small>YÖNETİM PANELİ</small></div><button id="logoutBtn" class="logout">Çıkış yap</button></header><div class="layout"><aside><div class="group">İŞLETME</div><button class="nav active" data-page="overview">Genel Bakış</button><button class="nav" data-page="products">Ürün / Stok</button><button class="nav" data-page="parties">Cari Hesaplar</button><button class="nav" data-page="sales">Satışlar</button><button class="nav" data-page="payments">Tahsilat / Ödeme</button><button class="nav" data-page="movements">Stok Hareketleri</button></aside><main><div class="page-head"><h1 id="pageTitle">Genel Bakış</h1><span class="pill" id="userLabel">admin</span></div><div id="content"><div class="empty">Veriler yükleniyor…</div></div></main></div></section>
+<script>
+window.addEventListener('error',function(e){
+ const box=document.getElementById('loginMessage');
+ if(box){box.textContent='Sayfa hatası: '+(e.message||'JavaScript çalıştırılamadı')+'. Sayfayı yenileyip tekrar deneyin.';}
+});
+window.addEventListener('unhandledrejection',function(e){
+ const box=document.getElementById('loginMessage');
+ if(box){const reason=e.reason;box.textContent='Bağlantı hatası: '+(reason&&reason.message?reason.message:String(reason||'Bilinmeyen hata'));}
+});
+</script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 (() => {
@@ -52,7 +62,7 @@ async function saveParty(e){e.preventDefault();const v=Object.fromEntries(new Fo
 $('loginForm').addEventListener('submit',async e=>{e.preventDefault();const btn=e.currentTarget.querySelector('button[type="submit"]');btn.disabled=true;btn.textContent='Kontrol ediliyor…';$('loginMessage').textContent='';try{if(!client)throw clientInitError||new Error('Giriş servisi başlatılamadı.');const username=$('username').value.trim().toLowerCase();if(username!=='admin')throw new Error('Kullanıcı adı hatalı. Kullanıcı adı: admin');const {data,error}=await client.auth.signInWithPassword({email:ADMIN_EMAIL,password:$('password').value});if(error)throw error;if(data.user?.email?.toLowerCase()!==ADMIN_EMAIL){await client.auth.signOut();throw new Error('Bu hesap yönetici olarak yetkilendirilmemiş.')}loginApproved=true;showApp();}catch(err){console.error('Yönetici giriş hatası:',err);$('loginMessage').textContent='Giriş yapılamadı: '+(err?.message||'Bilinmeyen hata');}finally{btn.disabled=false;btn.textContent='Giriş yap';}});
 $('logoutBtn').addEventListener('click',async()=>{await client.auth.signOut();showLogin()});
 document.querySelectorAll('.nav').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.nav').forEach(x=>x.classList.toggle('active',x===b));currentPage=b.dataset.page;renderPage()}));
-client.auth.signOut().finally(()=>showLogin());
+if(client){client.auth.signOut().finally(()=>showLogin()).catch(err=>{console.error('Oturum kontrolü:',err);showLogin();});}else{showLogin();}
 })();
 </script>
 </body></html>
