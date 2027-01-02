@@ -751,3 +751,38 @@ video{max-width:100%}
   .spc-filter{scroll-behavior:auto}
 }
 
+
+
+/* Catalogue header — clear return path and direct enquiry on every screen */
+.catalog-header{
+  display:grid!important;
+  grid-template-columns:1fr auto 1fr;
+  align-items:center;
+  gap:18px;
+  padding-left:clamp(18px,5vw,72px)!important;
+  padding-right:clamp(18px,5vw,72px)!important;
+}
+.catalog-header .logo{grid-column:2;justify-self:center}
+.catalog-header .catalog-header-link{
+  display:inline-flex;align-items:center;gap:9px;
+  color:#fff;text-decoration:none;
+  font:700 10px "Manrope",sans-serif;letter-spacing:1.15px;
+  text-transform:uppercase;white-space:nowrap;
+}
+.catalog-header .catalog-home-link{grid-column:1;justify-self:start}
+.catalog-header .catalog-contact-link{
+  grid-column:3;justify-self:end;
+  padding:12px 17px;border:1px solid rgba(200,170,118,.78);
+  color:#e4c994;transition:background .2s,color .2s;
+}
+.catalog-header .catalog-contact-link:hover{background:#c8aa76;color:#102f52}
+@media(max-width:700px){
+  .catalog-header{grid-template-columns:1fr auto 1fr;gap:8px;padding-left:12px!important;padding-right:12px!important}
+  .catalog-header .logo img{width:142px!important;height:58px!important}
+  .catalog-header .catalog-header-link{font-size:8px;letter-spacing:.35px;gap:4px}
+  .catalog-header .catalog-contact-link{padding:10px 8px}
+}
+@media(max-width:360px){
+  .catalog-header .logo img{width:118px!important;height:52px!important}
+  .catalog-header .catalog-header-link{font-size:7px}
+}
