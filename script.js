@@ -151,6 +151,8 @@ updateSpcCatalog();
   selectedCode=getCode(card);
   textureImage=new Image();
   textureImage.crossOrigin='anonymous';
+  textureImage.onload=()=>{if(modal.classList.contains('is-open'))hint.textContent='Ürün görseli hazır. Duvarının dört köşesini seçebilirsin.';};
+  textureImage.onerror=()=>{hint.textContent='Ürün görseli yüklenemedi. Biraz sonra tekrar deneyin.';};
   textureImage.src=image?.src||'';
   const type=card.dataset.type==='wallpanel'?'Duvar paneli':card.dataset.type==='walltiles'?'Duvar karosu':'SPC zemin';
   nameLabel.textContent=type+' · '+getName(card)+' · '+selectedCode;
@@ -258,7 +260,8 @@ updateSpcCatalog();
   previewBtn.disabled=points.length!==4;
  });
  previewBtn.addEventListener('click',()=>{
-  if(!roomImage||points.length!==4||!textureImage?.complete||!textureImage.naturalWidth)return;
+  if(!roomImage||points.length!==4)return;
+  if(!textureImage?.complete||!textureImage.naturalWidth){hint.textContent='Ürün görseli yükleniyor. Birkaç saniye sonra yeniden deneyin.';return;}
   drawRoom();
   // Apply one complete panel image to the selected wall area.
   // The four-point clipping keeps the image inside the user's wall outline;
