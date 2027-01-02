@@ -786,3 +786,18 @@ video{max-width:100%}
   .catalog-header .logo img{width:118px!important;height:52px!important}
   .catalog-header .catalog-header-link{font-size:7px}
 }
+
+
+/* Catalogue search field and zero-results feedback */
+.spc-catalog-tools{max-width:560px;margin:0 0 18px}
+.spc-search-label{display:block;margin:0 0 8px;color:var(--gold);font:700 9px "Manrope",sans-serif;letter-spacing:1.5px}
+.spc-catalog-tools input{
+ width:100%;min-height:48px;padding:13px 15px;
+ border:1px solid rgba(200,170,118,.55);border-radius:2px;
+ background:rgba(255,255,255,.96);color:#102f52;
+ font:500 14px "DM Sans",sans-serif;outline-offset:3px;
+}
+.spc-catalog-tools input::placeholder{color:#718092}
+.spc-catalog-tools input:focus{border-color:#c8aa76;box-shadow:0 0 0 3px rgba(200,170,118,.18)}
+.spc-no-results{padding:28px 18px;border:1px dashed rgba(200,170,118,.6);color:rgba(255,255,255,.85);text-align:center;font:500 13px/1.7 "DM Sans",sans-serif}
+@media(max-width:700px){.spc-catalog-tools{max-width:none;margin-bottom:14px}.spc-catalog-tools input{font-size:16px;min-height:48px}}
