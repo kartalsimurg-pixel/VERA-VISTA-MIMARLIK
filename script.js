@@ -129,3 +129,113 @@ spcFilterButtons.forEach(button=>button.addEventListener('click',()=>{
 }));
 spcSearch?.addEventListener('input',updateSpcCatalog);
 updateSpcCatalog();
+
+
+/* Wall panel camera + room try-on preview */
+(()=>{
+ const modal=document.getElementById('panel-tryon');
+ if(!modal)return;
+ const fileInput=document.getElementById('tryon-photo');
+ const canvas=document.getElementById('tryon-canvas');
+ const ctx=canvas.getContext('2d');
+ const empty=document.getElementById('tryon-empty');
+ const hint=document.getElementById('tryon-hint');
+ const previewBtn=document.getElementById('tryon-preview');
+ const nameLabel=document.getElementById('tryon-product-name');
+ let roomImage=null, textureImage=null, points=[], selectedCode='';
+ const panelCards=[...document.querySelectorAll('.spc-product[data-type="wallpanel"]')];
+ const getCode=card=>card.querySelector('.spc-product-code strong')?.textContent.trim()||'';
+ const getName=card=>card.querySelector('.spc-product-info h4')?.textContent.trim()||getCode(card);
+ const openFor=card=>{
+  const image=card.querySelector('.spc-product-photo');
+  selectedCode=getCode(card);
+  textureImage=new Image();
+  textureImage.crossOrigin='anonymous';
+  textureImage.src=image?.src||'';
+  nameLabel.textContent=getName(card)+' · '+selectedCode;
+  points=[];
+  drawRoom();
+  modal.classList.add('is-open');
+  modal.setAttribute('aria-hidden','false');
+  document.body.style.overflow='hidden';
+ };
+ const close=()=>{
+  modal.classList.remove('is-open');
+  modal.setAttribute('aria-hidden','true');
+  document.body.style.overflow='';
+ };
+ panelCards.forEach(card=>{
+  const info=card.querySelector('.spc-product-info');
+  if(!info||info.querySelector('.spc-tryon-button'))return;
+  const button=document.createElement('button');
+  button.type='button';button.className='spc-tryon-button';
+  button.textContent='📷 Fotoğraf çek · Mekânında dene';
+  button.addEventListener('click',()=>openFor(card));
+  info.appendChild(button);
+ });
+ modal.querySelector('.tryon-close').addEventListener('click',close);
+ modal.addEventListener('click',e=>{if(e.target===modal)close();});
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&modal.classList.contains('is-open'))close();});
+ fileInput.addEventListener('change',()=>{
+  const file=fileInput.files?.[0];if(!file)return;
+  if(!file.type.startsWith('image/')){hint.textContent='Lütfen bir fotoğraf seç.';return;}
+  const url=URL.createObjectURL(file);
+  const img=new Image();
+  img.onload=()=>{
+   roomImage=img;points=[];
+   const scale=Math.min(1,1400/img.width,1000/img.height);
+   canvas.width=Math.round(img.width*scale);canvas.height=Math.round(img.height*scale);
+   canvas.style.display='block';empty.style.display='none';
+   drawRoom();hint.textContent='Şimdi duvarın dört köşesine sırayla dokun.';
+   previewBtn.disabled=true;URL.revokeObjectURL(url);
+  };
+  img.onerror=()=>{hint.textContent='Fotoğraf açılamadı. Başka bir fotoğraf deneyin.';URL.revokeObjectURL(url);};
+  img.src=url;
+ });
+ function drawRoom(){
+  if(!roomImage)return;
+  ctx.clearRect(0,0,canvas.width,canvas.height);
+  ctx.drawImage(roomImage,0,0,canvas.width,canvas.height);
+  points.forEach((p,i)=>{
+   ctx.beginPath();ctx.arc(p.x,p.y,Math.max(6,canvas.width/110),0,Math.PI*2);
+   ctx.fillStyle='#e7bd72';ctx.fill();ctx.lineWidth=3;ctx.strokeStyle='#102f52';ctx.stroke();
+   ctx.fillStyle='#102f52';ctx.font='bold 16px sans-serif';ctx.fillText(String(i+1),p.x+9,p.y-9);
+  });
+  if(points.length>1){
+   ctx.beginPath();ctx.moveTo(points[0].x,points[0].y);points.slice(1).forEach(p=>ctx.lineTo(p.x,p.y));
+   if(points.length===4){ctx.closePath();ctx.fillStyle='rgba(231,189,114,.12)';ctx.fill();}
+   ctx.strokeStyle='#e7bd72';ctx.lineWidth=3;ctx.stroke();
+  }
+ }
+ canvas.addEventListener('click',e=>{
+  if(!roomImage||points.length>=4)return;
+  const rect=canvas.getBoundingClientRect();
+  points.push({x:(e.clientX-rect.left)*canvas.width/rect.width,y:(e.clientY-rect.top)*canvas.height/rect.height});
+  drawRoom();
+  hint.textContent=points.length<4?'Duvarın '+(points.length+1)+'. köşesine dokun. Sıra: sol üst, sağ üst, sağ alt, sol alt.':'Alan seçildi. Şimdi “Paneli yerleştir ve dene” butonuna bas.';
+  previewBtn.disabled=points.length!==4;
+ });
+ previewBtn.addEventListener('click',()=>{
+  if(!roomImage||points.length!==4||!textureImage?.complete||!textureImage.naturalWidth)return;
+  drawRoom();
+  ctx.save();ctx.beginPath();ctx.moveTo(points[0].x,points[0].y);points.slice(1).forEach(p=>ctx.lineTo(p.x,p.y));ctx.closePath();ctx.clip();
+  const left=Math.min(...points.map(p=>p.x)),right=Math.max(...points.map(p=>p.x));
+  const top=Math.min(...points.map(p=>p.y)),bottom=Math.max(...points.map(p=>p.y));
+  const tileW=Math.max(80,(right-left)*.42),tileH=tileW*textureImage.naturalHeight/textureImage.naturalWidth;
+  const pattern=ctx.createPattern(textureImage,'repeat');
+  if(pattern&&pattern.setTransform&&typeof DOMMatrix!=='undefined'){
+   pattern.setTransform(new DOMMatrix().scale(tileW/textureImage.naturalWidth,tileH/textureImage.naturalHeight));
+   ctx.globalAlpha=.82;ctx.fillStyle=pattern;ctx.fillRect(left,top,right-left,bottom-top);
+  }else{
+   ctx.globalAlpha=.82;
+   for(let x=left;x<right;x+=tileW)for(let y=top;y<bottom;y+=tileH)ctx.drawImage(textureImage,x,y,tileW,tileH);
+  }
+  ctx.restore();
+  hint.textContent='Önizleme hazır. Başka bir panel denemek için pencereyi kapatıp farklı ürün kartını seçebilirsin.';
+  previewBtn.disabled=true;
+ });
+ document.getElementById('tryon-reset').addEventListener('click',()=>{
+  points=[];drawRoom();previewBtn.disabled=true;
+  hint.textContent=roomImage?'Duvarın dört köşesini yeniden seç.':'Önce duvarının fotoğrafını çek veya galerinden seç.';
+ });
+})();
